@@ -13,3 +13,13 @@ const drawings = [
   { src: "./scans/reeds.jpg", alt: "Seven black reed stems bending across the sheet." }
 ];
 ```
+
+## Live preview in Chrome
+
+From the repository folder on your computer, run the following with Node.js 22.12+ and npm installed:
+
+```sh
+npx --yes vite@7 --host 127.0.0.1
+```
+
+Open the Local address printed by Vite in Chrome. Leave the terminal running while you edit this checkout. CSS updates in place and other source changes refresh the page. Press Ctrl+C to stop. GitHub Pages serves the committed static files separately.
