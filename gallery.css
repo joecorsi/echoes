@@ -22,7 +22,7 @@ li img { display: block; width: 100%; height: 100%; object-fit: contain; }
     --columns: 6;
     /* Use half the previous wide-screen perimeter on each edge. */
     --wide-inset: min(var(--inset), (100% - 600px) / 2);
-    --edge: calc(var(--wide-inset) / 2);
+    --edge: max(var(--wide-inset) / 2, (100% - 1200px) / 2);
   }
 }
 
