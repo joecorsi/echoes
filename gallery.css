@@ -2,18 +2,24 @@
 body { margin: 0; background: white; color: #161616; font-family: Arial, sans-serif; }
 main {
   --columns: 2;
-  --gap: clamp(5px, 0.75vw, 10px);
-  /* Scale the old sheet widths to 80%, then add the narrower gaps. */
-  --grid-width: calc(min(80% - 25.6px, 960px) - (var(--columns) - 1) * 0.6 * var(--gap));
-  --margin: calc((100% - var(--grid-width)) / 2);
-  margin: var(--margin) var(--margin) 48px;
+  --gap: clamp(2.5px, 0.375vw, 5px);
+  /* Include the whitespace from centering the capped grid. */
+  --inset: calc(max(20% + 25.6px, 100% - 960px) + (var(--columns) - 1) * 1.2 * var(--gap));
+  padding: calc(var(--inset) / 2);
 }
 ul { display: grid; grid-template-columns: repeat(var(--columns), minmax(0, 1fr)); gap: var(--gap); list-style: none; margin: 0; padding: 0; }
 li { position: relative; aspect-ratio: 17 / 22; outline: 1px solid #ddd; outline-offset: -1px; }
 li img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .placeholder { display: grid; place-items: center; }
 .placeholder::before { content: '+'; font: 24px Georgia, serif; color: #888; }
-.placeholder span { position: absolute; bottom: 10px; left: 12px; font: 11px monospace; color: #555; }
+.placeholder span { position: absolute; bottom: 10px; left: 8px; right: 4px; overflow-wrap: anywhere; font: 11px monospace; color: #555; }
 @media (min-width: 700px) { main { --columns: 4; } }
 @media (min-width: 960px) { main { --columns: 5; } }
-@media (min-width: 1180px) { main { --columns: 6; } }
+@media (min-width: 1180px) {
+  main {
+    --columns: 6;
+    /* Use half the previous wide-screen perimeter on each edge. */
+    --wide-inset: min(var(--inset), (100% - 600px) / 2);
+    padding: calc(var(--wide-inset) / 2);
+  }
+}
